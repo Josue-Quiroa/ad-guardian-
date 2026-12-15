@@ -1,0 +1,400 @@
+{
+  "schema_type": "snapshot",
+  "schema_version": "1.0.0",
+  "metadata": {
+    "snapshot_id": "11111111-1111-4111-8111-111111111101",
+    "collector_version": "1.0.0",
+    "collected_at_utc": "2026-12-15T12:00:00Z",
+    "collector_host": "ADMIN-WS01.seguro.corp.local",
+    "collector_user_sid": "S-1-5-21-1000000001-2000000001-3000000001-1105",
+    "collector_user_sam": "auditor.ro",
+    "collector_is_elevated": false,
+    "collection_duration_ms": 1420,
+    "warnings": [],
+    "check_coverage": {
+      "ldap_users": "complete",
+      "ldap_computers": "complete",
+      "ldap_groups": "complete",
+      "domain_policy": "complete",
+      "dc_smb_signing": "complete",
+      "dc_ldap_signing": "complete",
+      "dc_print_spooler": "complete",
+      "acls_critical_objects": "complete",
+      "gpo_sysvol": "complete"
+    }
+  },
+  "domain": {
+    "dns_root": "seguro.corp.local",
+    "netbios_name": "SEGURO",
+    "distinguished_name": "DC=seguro,DC=corp,DC=local",
+    "domain_sid": "S-1-5-21-1000000001-2000000001-3000000001",
+    "forest_dns_root": "seguro.corp.local",
+    "functional_level": 7,
+    "functional_level_name": "Windows2016",
+    "pdc_emulator": "DC01.seguro.corp.local",
+    "machine_account_quota": 0,
+    "password_policy": {
+      "min_pwd_length": 14,
+      "pwd_history_length": 24,
+      "max_pwd_age_days": 90,
+      "min_pwd_age_days": 1,
+      "pwd_properties": 1,
+      "lockout_threshold": 5,
+      "lockout_duration_mins": 30,
+      "lockout_observation_window_mins": 30,
+      "fine_grained_policies": [
+        {
+          "name": "PSO-Privileged-Tier0",
+          "distinguished_name": "CN=PSO-Privileged-Tier0,CN=Password Settings Container,CN=System,DC=seguro,DC=corp,DC=local",
+          "precedence": 10,
+          "min_pwd_length": 20,
+          "lockout_threshold": 3,
+          "max_pwd_age_days": 60,
+          "applies_to_dns": [
+            "CN=Domain Admins,CN=Users,DC=seguro,DC=corp,DC=local"
+          ]
+        }
+      ]
+    }
+  },
+  "domain_controllers": [
+    {
+      "hostname": "DC01.seguro.corp.local",
+      "sam_account_name": "DC01$",
+      "distinguished_name": "CN=DC01,OU=Domain Controllers,DC=seguro,DC=corp,DC=local",
+      "object_sid": "S-1-5-21-1000000001-2000000001-3000000001-1000",
+      "operating_system": "Windows Server 2022 Datacenter",
+      "is_rodc": false,
+      "is_pdc_emulator": true,
+      "ipv4_address": "10.10.0.10",
+      "smb_signing": {
+        "status": "required",
+        "probe_method": "combined",
+        "gpo_require_security_signature": true,
+        "error": null
+      },
+      "ldap_signing": {
+        "status": "required",
+        "probe_method": "combined",
+        "channel_binding": "always",
+        "gpo_ldap_server_integrity": 2,
+        "error": null
+      },
+      "print_spooler": {
+        "status": "disabled",
+        "start_mode": "disabled",
+        "detection_method": "combined",
+        "has_shared_printers": false,
+        "error": null
+      }
+    },
+    {
+      "hostname": "DC02.seguro.corp.local",
+      "sam_account_name": "DC02$",
+      "distinguished_name": "CN=DC02,OU=Domain Controllers,DC=seguro,DC=corp,DC=local",
+      "object_sid": "S-1-5-21-1000000001-2000000001-3000000001-1001",
+      "operating_system": "Windows Server 2022 Datacenter",
+      "is_rodc": false,
+      "is_pdc_emulator": false,
+      "ipv4_address": "10.10.0.11",
+      "smb_signing": {
+        "status": "required",
+        "probe_method": "combined",
+        "gpo_require_security_signature": true,
+        "error": null
+      },
+      "ldap_signing": {
+        "status": "required",
+        "probe_method": "combined",
+        "channel_binding": "always",
+        "gpo_ldap_server_integrity": 2,
+        "error": null
+      },
+      "print_spooler": {
+        "status": "disabled",
+        "start_mode": "disabled",
+        "detection_method": "combined",
+        "has_shared_printers": false,
+        "error": null
+      }
+    }
+  ],
+  "users": [
+    {
+      "sam_account_name": "Administrator",
+      "distinguished_name": "CN=Administrator,CN=Users,DC=seguro,DC=corp,DC=local",
+      "object_sid": "S-1-5-21-1000000001-2000000001-3000000001-500",
+      "user_principal_name": "Administrator@seguro.corp.local",
+      "display_name": "Administrador Integrado",
+      "enabled": true,
+      "user_account_control": 512,
+      "account_type": "builtin_admin",
+      "admin_count": 1,
+      "is_privileged": true,
+      "privileged_groups": ["Domain Admins", "Enterprise Admins", "Administrators"],
+      "service_principal_names": [],
+      "supported_encryption_types": 24,
+      "pwd_last_set_utc": "2026-11-25T10:00:00Z",
+      "last_logon_utc": "2026-12-10T09:15:00Z",
+      "last_logon_source": "lastLogon_dc_max",
+      "when_created_utc": "2024-01-10T08:00:00Z",
+      "password_never_expires": false,
+      "dont_req_preauth": false,
+      "trusted_for_delegation": false
+    },
+    {
+      "sam_account_name": "krbtgt",
+      "distinguished_name": "CN=krbtgt,CN=Users,DC=seguro,DC=corp,DC=local",
+      "object_sid": "S-1-5-21-1000000001-2000000001-3000000001-502",
+      "user_principal_name": null,
+      "display_name": "krbtgt",
+      "enabled": false,
+      "user_account_control": 514,
+      "account_type": "krbtgt",
+      "admin_count": 1,
+      "is_privileged": true,
+      "privileged_groups": ["Denied RODC Password Replication Group"],
+      "service_principal_names": ["kadmin/changepw"],
+      "supported_encryption_types": 24,
+      "pwd_last_set_utc": "2026-10-01T00:00:00Z",
+      "last_logon_utc": null,
+      "last_logon_source": "never",
+      "when_created_utc": "2024-01-10T08:00:00Z",
+      "password_never_expires": false,
+      "dont_req_preauth": false,
+      "trusted_for_delegation": false
+    },
+    {
+      "sam_account_name": "gmsa_sql$",
+      "distinguished_name": "CN=gmsa_sql,CN=Managed Service Accounts,DC=seguro,DC=corp,DC=local",
+      "object_sid": "S-1-5-21-1000000001-2000000001-3000000001-1102",
+      "user_principal_name": null,
+      "display_name": "gMSA SQL Server",
+      "enabled": true,
+      "user_account_control": 4096,
+      "account_type": "gmsa",
+      "admin_count": 0,
+      "is_privileged": false,
+      "privileged_groups": [],
+      "service_principal_names": ["MSSQLSvc/sql01.seguro.corp.local:1433"],
+      "supported_encryption_types": 24,
+      "pwd_last_set_utc": "2026-12-01T02:00:00Z",
+      "last_logon_utc": "2026-12-15T06:00:00Z",
+      "last_logon_source": "lastLogonTimestamp",
+      "when_created_utc": "2024-06-15T12:00:00Z",
+      "password_never_expires": false,
+      "dont_req_preauth": false,
+      "trusted_for_delegation": false
+    },
+    {
+      "sam_account_name": "smsa_iis$",
+      "distinguished_name": "CN=smsa_iis,CN=Managed Service Accounts,DC=seguro,DC=corp,DC=local",
+      "object_sid": "S-1-5-21-1000000001-2000000001-3000000001-1103",
+      "user_principal_name": null,
+      "display_name": "sMSA IIS Portal",
+      "enabled": true,
+      "user_account_control": 4096,
+      "account_type": "smsa",
+      "admin_count": 0,
+      "is_privileged": false,
+      "privileged_groups": [],
+      "service_principal_names": ["HTTP/portal.seguro.corp.local"],
+      "supported_encryption_types": 24,
+      "pwd_last_set_utc": "2026-12-05T03:00:00Z",
+      "last_logon_utc": "2026-12-15T08:00:00Z",
+      "last_logon_source": "lastLogonTimestamp",
+      "when_created_utc": "2024-09-01T10:00:00Z",
+      "password_never_expires": false,
+      "dont_req_preauth": false,
+      "trusted_for_delegation": false
+    },
+    {
+      "sam_account_name": "adm.lopez",
+      "distinguished_name": "CN=Carlos Lopez,OU=Tier0,DC=seguro,DC=corp,DC=local",
+      "object_sid": "S-1-5-21-1000000001-2000000001-3000000001-1104",
+      "user_principal_name": "adm.lopez@seguro.corp.local",
+      "display_name": "Carlos López (Admin)",
+      "enabled": true,
+      "user_account_control": 512,
+      "account_type": "user",
+      "admin_count": 1,
+      "is_privileged": true,
+      "privileged_groups": ["Domain Admins"],
+      "service_principal_names": [],
+      "supported_encryption_types": 24,
+      "pwd_last_set_utc": "2026-11-20T14:00:00Z",
+      "last_logon_utc": "2026-12-14T16:30:00Z",
+      "last_logon_source": "lastLogon_dc_max",
+      "when_created_utc": "2024-03-01T09:00:00Z",
+      "password_never_expires": false,
+      "dont_req_preauth": false,
+      "trusted_for_delegation": false
+    },
+    {
+      "sam_account_name": "j.perez",
+      "distinguished_name": "CN=Juan Perez,OU=Usuarios,DC=seguro,DC=corp,DC=local",
+      "object_sid": "S-1-5-21-1000000001-2000000001-3000000001-1106",
+      "user_principal_name": "j.perez@seguro.corp.local",
+      "display_name": "Juan Pérez",
+      "enabled": true,
+      "user_account_control": 512,
+      "account_type": "user",
+      "admin_count": 0,
+      "is_privileged": false,
+      "privileged_groups": [],
+      "service_principal_names": [],
+      "supported_encryption_types": 24,
+      "pwd_last_set_utc": "2026-11-10T11:00:00Z",
+      "last_logon_utc": "2026-12-15T08:45:00Z",
+      "last_logon_source": "lastLogon_dc_max",
+      "when_created_utc": "2025-01-15T10:00:00Z",
+      "password_never_expires": false,
+      "dont_req_preauth": false,
+      "trusted_for_delegation": false
+    },
+    {
+      "sam_account_name": "svc_legacy_disabled",
+      "distinguished_name": "CN=svc_legacy_disabled,OU=Bajas,DC=seguro,DC=corp,DC=local",
+      "object_sid": "S-1-5-21-1000000001-2000000001-3000000001-1107",
+      "user_principal_name": null,
+      "display_name": "Servicio Legacy Deshabilitado",
+      "enabled": false,
+      "user_account_control": 4784642,
+      "account_type": "user",
+      "admin_count": 0,
+      "is_privileged": false,
+      "privileged_groups": [],
+      "service_principal_names": ["HTTP/old.seguro.corp.local"],
+      "supported_encryption_types": 4,
+      "pwd_last_set_utc": "2024-01-15T10:00:00Z",
+      "last_logon_utc": "2024-02-01T10:00:00Z",
+      "last_logon_source": "lastLogonTimestamp",
+      "when_created_utc": "2024-01-15T10:00:00Z",
+      "password_never_expires": true,
+      "dont_req_preauth": true,
+      "trusted_for_delegation": true
+    }
+  ],
+  "computers": [
+    {
+      "sam_account_name": "DC01$",
+      "dns_host_name": "DC01.seguro.corp.local",
+      "distinguished_name": "CN=DC01,OU=Domain Controllers,DC=seguro,DC=corp,DC=local",
+      "object_sid": "S-1-5-21-1000000001-2000000001-3000000001-1000",
+      "operating_system": "Windows Server 2022 Datacenter",
+      "enabled": true,
+      "user_account_control": 532480,
+      "primary_group_id": 516,
+      "is_domain_controller": true,
+      "trusted_for_delegation": true,
+      "last_logon_utc": "2026-12-15T11:50:00Z"
+    },
+    {
+      "sam_account_name": "DC02$",
+      "dns_host_name": "DC02.seguro.corp.local",
+      "distinguished_name": "CN=DC02,OU=Domain Controllers,DC=seguro,DC=corp,DC=local",
+      "object_sid": "S-1-5-21-1000000001-2000000001-3000000001-1001",
+      "operating_system": "Windows Server 2022 Datacenter",
+      "enabled": true,
+      "user_account_control": 532480,
+      "primary_group_id": 516,
+      "is_domain_controller": true,
+      "trusted_for_delegation": true,
+      "last_logon_utc": "2026-12-15T11:45:00Z"
+    },
+    {
+      "sam_account_name": "APP01$",
+      "dns_host_name": "APP01.seguro.corp.local",
+      "distinguished_name": "CN=APP01,OU=Servidores,DC=seguro,DC=corp,DC=local",
+      "object_sid": "S-1-5-21-1000000001-2000000001-3000000001-1201",
+      "operating_system": "Windows Server 2022 Standard",
+      "enabled": true,
+      "user_account_control": 4096,
+      "primary_group_id": 515,
+      "is_domain_controller": false,
+      "trusted_for_delegation": false,
+      "last_logon_utc": "2026-12-15T10:00:00Z"
+    }
+  ],
+  "privileged_groups": [
+    {
+      "name": "Domain Admins",
+      "sid": "S-1-5-21-1000000001-2000000001-3000000001-512",
+      "distinguished_name": "CN=Domain Admins,CN=Users,DC=seguro,DC=corp,DC=local",
+      "direct_member_count": 2,
+      "recursive_member_sids": [
+        "S-1-5-21-1000000001-2000000001-3000000001-500",
+        "S-1-5-21-1000000001-2000000001-3000000001-1104"
+      ]
+    },
+    {
+      "name": "Enterprise Admins",
+      "sid": "S-1-5-21-1000000001-2000000001-3000000001-519",
+      "distinguished_name": "CN=Enterprise Admins,CN=Users,DC=seguro,DC=corp,DC=local",
+      "direct_member_count": 1,
+      "recursive_member_sids": [
+        "S-1-5-21-1000000001-2000000001-3000000001-500"
+      ]
+    },
+    {
+      "name": "Administrators",
+      "sid": "S-1-5-32-544",
+      "distinguished_name": "CN=Administrators,CN=Builtin,DC=seguro,DC=corp,DC=local",
+      "direct_member_count": 2,
+      "recursive_member_sids": [
+        "S-1-5-21-1000000001-2000000001-3000000001-500",
+        "S-1-5-21-1000000001-2000000001-3000000001-1104"
+      ]
+    }
+  ],
+  "acl_entries": [
+    {
+      "target_dn": "DC=seguro,DC=corp,DC=local",
+      "target_name": "seguro.corp.local",
+      "target_sid": "S-1-5-21-1000000001-2000000001-3000000001",
+      "target_category": "domain_root",
+      "trustee_sid": "S-1-5-21-1000000001-2000000001-3000000001-512",
+      "trustee_name": "Domain Admins",
+      "trustee_type": "group",
+      "access_control_type": "Allow",
+      "active_directory_rights": ["GenericAll"],
+      "rights_mask": 983551,
+      "object_type_guid": null,
+      "inheritance_type": "All",
+      "is_inherited": false,
+      "sddl_hash": "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2"
+    },
+    {
+      "target_dn": "CN=AdminSDHolder,CN=System,DC=seguro,DC=corp,DC=local",
+      "target_name": "AdminSDHolder",
+      "target_sid": null,
+      "target_category": "admin_sd_holder",
+      "trustee_sid": "S-1-5-18",
+      "trustee_name": "NT AUTHORITY\\SYSTEM",
+      "trustee_type": "well_known",
+      "access_control_type": "Allow",
+      "active_directory_rights": ["GenericAll"],
+      "rights_mask": 983551,
+      "object_type_guid": null,
+      "inheritance_type": "None",
+      "is_inherited": false,
+      "sddl_hash": "b1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6b1b2"
+    },
+    {
+      "target_dn": "CN=AdminSDHolder,CN=System,DC=seguro,DC=corp,DC=local",
+      "target_name": "AdminSDHolder",
+      "target_sid": null,
+      "target_category": "admin_sd_holder",
+      "trustee_sid": "S-1-5-32-544",
+      "trustee_name": "BUILTIN\\Administrators",
+      "trustee_type": "well_known",
+      "access_control_type": "Allow",
+      "active_directory_rights": ["WriteDacl", "WriteOwner"],
+      "rights_mask": 786432,
+      "object_type_guid": null,
+      "inheritance_type": "None",
+      "is_inherited": false,
+      "sddl_hash": "b1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6b1b2"
+    }
+  ]
+}

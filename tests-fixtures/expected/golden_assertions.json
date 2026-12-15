@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Aserciones doradas determinísticas para los 4 fixtures de prueba de ad-guardian.",
+  "fixtures": {
+    "01_hardened_domain.json": {
+      "risk_score_min": 0,
+      "risk_score_max": 0,
+      "risk_level": "low",
+      "coverage_confidence": "complete",
+      "rules_passed": 8,
+      "rules_failed": 0,
+      "rules_indeterminate": 0,
+      "expected_findings": {
+        "AD-001": { "status": "pass", "severity": "info", "affected_count": 0 },
+        "AD-002": { "status": "pass", "severity": "info", "affected_count": 0 },
+        "AD-003": { "status": "pass", "severity": "info", "affected_count": 0 },
+        "AD-004": { "status": "pass", "severity": "info", "affected_count": 0 },
+        "AD-005": { "status": "pass", "severity": "info", "affected_count": 0 },
+        "AD-006": { "status": "pass", "severity": "info", "affected_count": 0 },
+        "AD-007": { "status": "pass", "severity": "info", "affected_count": 0 },
+        "AD-008": { "status": "pass", "severity": "info", "affected_count": 0 }
+      },
+      "expect_remediation_scripts": false
+    },
+    "02_typical_smb.json": {
+      "risk_score_min": 55,
+      "risk_score_max": 69,
+      "risk_level": "high",
+      "coverage_confidence": "complete",
+      "rules_passed": 4,
+      "rules_failed": 4,
+      "rules_indeterminate": 0,
+      "expected_findings": {
+        "AD-001": { "status": "fail", "severity": "high", "affected_count": 2 },
+        "AD-002": { "status": "pass", "severity": "info", "affected_count": 0 },
+        "AD-003": { "status": "pass", "severity": "info", "affected_count": 0 },
+        "AD-004": { "status": "fail", "severity": "high", "affected_count": 1 },
+        "AD-005": { "status": "pass", "severity": "info", "affected_count": 0 },
+        "AD-006": { "status": "fail", "severity": "high", "affected_count": 2 },
+        "AD-007": { "status": "fail", "severity": "medium", "min_affected_count": 1 },
+        "AD-008": { "status": "pass", "severity": "info", "affected_count": 0 }
+      },
+      "expect_remediation_scripts": true,
+      "expected_failed_rules": ["AD-001", "AD-004", "AD-006", "AD-007"]
+    },
+    "03_compromised_legacy.json": {
+      "risk_score_min": 90,
+      "risk_score_max": 100,
+      "risk_level": "critical",
+      "coverage_confidence": "complete",
+      "rules_passed": 0,
+      "rules_failed": 8,
+      "rules_indeterminate": 0,
+      "expected_findings": {
+        "AD-001": { "status": "fail", "severity": "critical", "affected_count": 3 },
+        "AD-002": { "status": "fail", "severity": "critical", "affected_count": 2 },
+        "AD-003": { "status": "fail", "severity": "critical", "affected_count": 2 },
+        "AD-004": { "status": "fail", "severity": "high", "affected_count": 2 },
+        "AD-005": { "status": "fail", "severity": "critical", "affected_count": 3 },
+        "AD-006": { "status": "fail", "severity": "critical", "min_affected_count": 3 },
+        "AD-007": { "status": "fail", "severity": "high", "min_affected_count": 1 },
+        "AD-008": { "status": "fail", "severity": "critical", "affected_count": 3 }
+      },
+      "expect_remediation_scripts": true,
+      "expected_failed_rules": ["AD-001", "AD-002", "AD-003", "AD-004", "AD-005", "AD-006", "AD-007", "AD-008"]
+    },
+    "04_edge_cases_xss_injection.json": {
+      "risk_score_min": 50,
+      "risk_score_max": 69,
+      "risk_level": "high",
+      "coverage_confidence": "degraded",
+      "rules_passed": 4,
+      "rules_failed": 2,
+      "rules_indeterminate": 2,
+      "expected_findings": {
+        "AD-001": { "status": "fail", "severity": "high", "affected_count": 1 },
+        "AD-002": { "status": "fail", "severity": "critical", "affected_count": 1 },
+        "AD-003": { "status": "indeterminate", "min_affected_count": 1 },
+        "AD-004": { "status": "indeterminate", "min_affected_count": 1 },
+        "AD-005": { "status": "pass", "severity": "info", "affected_count": 0 },
+        "AD-006": { "status": "pass", "severity": "info", "affected_count": 0 },
+        "AD-007": { "status": "pass", "severity": "info", "affected_count": 0 },
+        "AD-008": { "status": "pass", "severity": "info", "affected_count": 0 }
+      },
+      "expect_remediation_scripts": true,
+      "expected_failed_rules": ["AD-001", "AD-002"],
+      "forbidden_raw_html_substrings": [
+        "<script>alert(1)</script>",
+        "<img src=x onerror=alert(1)>"
+      ],
+      "expected_escaped_html_substrings": [
+        "&lt;script&gt;alert(1)&lt;/script&gt;",
+        "&lt;img src=x onerror=alert(1)&gt;"
+      ]
+    }
+  }
+}

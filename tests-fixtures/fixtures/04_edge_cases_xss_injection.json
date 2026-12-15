@@ -1,0 +1,356 @@
+{
+  "schema_type": "snapshot",
+  "schema_version": "1.0.0",
+  "metadata": {
+    "snapshot_id": "44444444-4444-4444-8444-444444444404",
+    "collector_version": "1.0.0",
+    "collected_at_utc": "2026-12-15T12:00:00Z",
+    "collector_host": "AUDIT-ES01.borde.corp.local",
+    "collector_user_sid": "S-1-5-21-4000000004-5000000004-6000000004-1200",
+    "collector_user_sam": "auditor.borde",
+    "collector_is_elevated": false,
+    "collection_duration_ms": 6890,
+    "warnings": [
+      {
+        "code": "DC_UNREACHABLE_SMB",
+        "scope": "dc_smb_signing",
+        "target": "DC02-OFFLINE.borde.corp.local",
+        "message": "No se pudo conectar por TCP/445 a DC02-OFFLINE.borde.corp.local (timeout 3000ms)."
+      },
+      {
+        "code": "DC_UNREACHABLE_LDAP",
+        "scope": "dc_ldap_signing",
+        "target": "DC02-OFFLINE.borde.corp.local",
+        "message": "No se pudo probar bind LDAP sin firma en DC02-OFFLINE.borde.corp.local."
+      },
+      {
+        "code": "DC_SPOOLER_FAILED",
+        "scope": "dc_print_spooler",
+        "target": "DC02-OFFLINE.borde.corp.local",
+        "message": "Fallo al consultar el servicio Spooler en DC02-OFFLINE.borde.corp.local."
+      }
+    ],
+    "check_coverage": {
+      "ldap_users": "complete",
+      "ldap_computers": "complete",
+      "ldap_groups": "complete",
+      "domain_policy": "complete",
+      "dc_smb_signing": "partial",
+      "dc_ldap_signing": "partial",
+      "dc_print_spooler": "failed",
+      "acls_critical_objects": "complete",
+      "gpo_sysvol": "complete"
+    }
+  },
+  "domain": {
+    "dns_root": "borde.corp.local",
+    "netbios_name": "BORDE",
+    "distinguished_name": "DC=borde,DC=corp,DC=local",
+    "domain_sid": "S-1-5-21-4000000004-5000000004-6000000004",
+    "forest_dns_root": "borde.corp.local",
+    "functional_level": 7,
+    "functional_level_name": "Windows2016",
+    "pdc_emulator": "DC01.borde.corp.local",
+    "machine_account_quota": 0,
+    "password_policy": {
+      "min_pwd_length": 14,
+      "pwd_history_length": 24,
+      "max_pwd_age_days": 90,
+      "min_pwd_age_days": 1,
+      "pwd_properties": 1,
+      "lockout_threshold": 5,
+      "lockout_duration_mins": 30,
+      "lockout_observation_window_mins": 30,
+      "fine_grained_policies": []
+    }
+  },
+  "domain_controllers": [
+    {
+      "hostname": "DC01.borde.corp.local",
+      "sam_account_name": "DC01$",
+      "distinguished_name": "CN=DC01,OU=Domain Controllers,DC=borde,DC=corp,DC=local",
+      "object_sid": "S-1-5-21-4000000004-5000000004-6000000004-1000",
+      "operating_system": "Windows Server 2022 Standard",
+      "is_rodc": false,
+      "is_pdc_emulator": true,
+      "ipv4_address": "10.20.0.10",
+      "smb_signing": {
+        "status": "required",
+        "probe_method": "combined",
+        "gpo_require_security_signature": true,
+        "error": null
+      },
+      "ldap_signing": {
+        "status": "required",
+        "probe_method": "combined",
+        "channel_binding": "always",
+        "gpo_ldap_server_integrity": 2,
+        "error": null
+      },
+      "print_spooler": {
+        "status": "disabled",
+        "start_mode": "disabled",
+        "detection_method": "combined",
+        "has_shared_printers": false,
+        "error": null
+      }
+    },
+    {
+      "hostname": "DC02-OFFLINE.borde.corp.local",
+      "sam_account_name": "DC02-OFFLINE$",
+      "distinguished_name": "CN=DC02-OFFLINE,OU=Domain Controllers,DC=borde,DC=corp,DC=local",
+      "object_sid": "S-1-5-21-4000000004-5000000004-6000000004-1001",
+      "operating_system": "Windows Server 2022 Standard",
+      "is_rodc": false,
+      "is_pdc_emulator": false,
+      "ipv4_address": "10.20.0.11",
+      "smb_signing": {
+        "status": "unknown",
+        "probe_method": "none",
+        "gpo_require_security_signature": null,
+        "error": "Timeout TCP/445 tras 3000ms"
+      },
+      "ldap_signing": {
+        "status": "unknown",
+        "probe_method": "none",
+        "channel_binding": "unknown",
+        "gpo_ldap_server_integrity": null,
+        "error": "Timeout LDAP/389 tras 5000ms"
+      },
+      "print_spooler": {
+        "status": "unknown",
+        "start_mode": "unknown",
+        "detection_method": "none",
+        "has_shared_printers": null,
+        "error": "Host inaccesible"
+      }
+    }
+  ],
+  "users": [
+    {
+      "sam_account_name": "krbtgt",
+      "distinguished_name": "CN=krbtgt,CN=Users,DC=borde,DC=corp,DC=local",
+      "object_sid": "S-1-5-21-4000000004-5000000004-6000000004-502",
+      "user_principal_name": null,
+      "display_name": "krbtgt",
+      "enabled": false,
+      "user_account_control": 514,
+      "account_type": "krbtgt",
+      "admin_count": 1,
+      "is_privileged": true,
+      "privileged_groups": [],
+      "service_principal_names": ["kadmin/changepw"],
+      "supported_encryption_types": 24,
+      "pwd_last_set_utc": "2025-01-01T00:00:00Z",
+      "last_logon_utc": null,
+      "last_logon_source": "never",
+      "when_created_utc": "2022-01-01T00:00:00Z",
+      "password_never_expires": false,
+      "dont_req_preauth": false,
+      "trusted_for_delegation": false
+    },
+    {
+      "sam_account_name": "gmsa_api$",
+      "distinguished_name": "CN=gmsa_api,CN=Managed Service Accounts,DC=borde,DC=corp,DC=local",
+      "object_sid": "S-1-5-21-4000000004-5000000004-6000000004-1101",
+      "user_principal_name": null,
+      "display_name": "gMSA API Interna",
+      "enabled": true,
+      "user_account_control": 4096,
+      "account_type": "gmsa",
+      "admin_count": 0,
+      "is_privileged": false,
+      "privileged_groups": [],
+      "service_principal_names": ["HTTP/api.borde.corp.local"],
+      "supported_encryption_types": 24,
+      "pwd_last_set_utc": "2026-12-01T00:00:00Z",
+      "last_logon_utc": "2026-12-15T06:00:00Z",
+      "last_logon_source": "lastLogonTimestamp",
+      "when_created_utc": "2024-01-01T00:00:00Z",
+      "password_never_expires": false,
+      "dont_req_preauth": false,
+      "trusted_for_delegation": false
+    },
+    {
+      "sam_account_name": "svc_xss'; Start-Process calc.exe; #",
+      "distinguished_name": "CN=Servicio XSS,OU=Servicios,DC=borde,DC=corp,DC=local",
+      "object_sid": "S-1-5-21-4000000004-5000000004-6000000004-1102",
+      "user_principal_name": "svc_xss@borde.corp.local",
+      "display_name": "<script>alert(1)</script> Servicio Nómina",
+      "enabled": true,
+      "user_account_control": 512,
+      "account_type": "user",
+      "admin_count": 0,
+      "is_privileged": false,
+      "privileged_groups": [],
+      "service_principal_names": [
+        "MSSQLSvc/sql01.borde.corp.local:1433",
+        "HTTP/<img src=x onerror=alert(1)>"
+      ],
+      "supported_encryption_types": 0,
+      "pwd_last_set_utc": "2026-10-01T10:00:00Z",
+      "last_logon_utc": "2026-12-14T10:00:00Z",
+      "last_logon_source": "lastLogonTimestamp",
+      "when_created_utc": "2024-05-01T10:00:00Z",
+      "password_never_expires": false,
+      "dont_req_preauth": false,
+      "trusted_for_delegation": false
+    },
+    {
+      "sam_account_name": "adm.oconnor",
+      "distinguished_name": "CN=Patrick O'Connor,OU=Tier0,DC=borde,DC=corp,DC=local",
+      "object_sid": "S-1-5-21-4000000004-5000000004-6000000004-1103",
+      "user_principal_name": "adm.oconnor@borde.corp.local",
+      "display_name": "Martín O'Connor $($env:USERNAME) <img src=x onerror=alert(1)>",
+      "enabled": true,
+      "user_account_control": 4194816,
+      "account_type": "user",
+      "admin_count": 1,
+      "is_privileged": true,
+      "privileged_groups": ["Admins. del dominio"],
+      "service_principal_names": [],
+      "supported_encryption_types": 24,
+      "pwd_last_set_utc": "2026-12-01T10:00:00Z",
+      "last_logon_utc": "2026-12-14T12:00:00Z",
+      "last_logon_source": "lastLogon_dc_max",
+      "when_created_utc": "2024-03-01T10:00:00Z",
+      "password_never_expires": false,
+      "dont_req_preauth": true,
+      "trusted_for_delegation": false
+    },
+    {
+      "sam_account_name": "adm.reciente",
+      "distinguished_name": "CN=Admin Reciente,OU=Tier0,DC=borde,DC=corp,DC=local",
+      "object_sid": "S-1-5-21-4000000004-5000000004-6000000004-1104",
+      "user_principal_name": "adm.reciente@borde.corp.local",
+      "display_name": "Administrador Reciente Ñandú",
+      "enabled": true,
+      "user_account_control": 512,
+      "account_type": "user",
+      "admin_count": 1,
+      "is_privileged": true,
+      "privileged_groups": ["Admins. del dominio"],
+      "service_principal_names": [],
+      "supported_encryption_types": 24,
+      "pwd_last_set_utc": "2026-11-10T10:00:00Z",
+      "last_logon_utc": null,
+      "last_logon_source": "never",
+      "when_created_utc": "2026-11-10T10:00:00Z",
+      "password_never_expires": false,
+      "dont_req_preauth": false,
+      "trusted_for_delegation": false
+    }
+  ],
+  "computers": [
+    {
+      "sam_account_name": "DC01$",
+      "dns_host_name": "DC01.borde.corp.local",
+      "distinguished_name": "CN=DC01,OU=Domain Controllers,DC=borde,DC=corp,DC=local",
+      "object_sid": "S-1-5-21-4000000004-5000000004-6000000004-1000",
+      "operating_system": "Windows Server 2022 Standard",
+      "enabled": true,
+      "user_account_control": 532480,
+      "primary_group_id": 516,
+      "is_domain_controller": true,
+      "trusted_for_delegation": true,
+      "last_logon_utc": "2026-12-15T11:50:00Z"
+    },
+    {
+      "sam_account_name": "DC02-OFFLINE$",
+      "dns_host_name": "DC02-OFFLINE.borde.corp.local",
+      "distinguished_name": "CN=DC02-OFFLINE,OU=Domain Controllers,DC=borde,DC=corp,DC=local",
+      "object_sid": "S-1-5-21-4000000004-5000000004-6000000004-1001",
+      "operating_system": "Windows Server 2022 Standard",
+      "enabled": true,
+      "user_account_control": 532480,
+      "primary_group_id": 516,
+      "is_domain_controller": true,
+      "trusted_for_delegation": true,
+      "last_logon_utc": "2026-12-01T10:00:00Z"
+    },
+    {
+      "sam_account_name": "SRV-INJ$",
+      "dns_host_name": "srv<script>alert(1)</script>'; Start-Process calc.exe; #.borde.corp.local",
+      "distinguished_name": "CN=SRV-INJ,OU=Servidores,DC=borde,DC=corp,DC=local",
+      "object_sid": "S-1-5-21-4000000004-5000000004-6000000004-1201",
+      "operating_system": "Windows Server 2022 Standard",
+      "enabled": true,
+      "user_account_control": 4096,
+      "primary_group_id": 515,
+      "is_domain_controller": false,
+      "trusted_for_delegation": false,
+      "last_logon_utc": "2026-12-15T08:00:00Z"
+    }
+  ],
+  "privileged_groups": [
+    {
+      "name": "Admins. del dominio",
+      "sid": "S-1-5-21-4000000004-5000000004-6000000004-512",
+      "distinguished_name": "CN=Admins. del dominio,CN=Users,DC=borde,DC=corp,DC=local",
+      "direct_member_count": 2,
+      "recursive_member_sids": [
+        "S-1-5-21-4000000004-5000000004-6000000004-1103",
+        "S-1-5-21-4000000004-5000000004-6000000004-1104"
+      ]
+    },
+    {
+      "name": "Administradores",
+      "sid": "S-1-5-32-544",
+      "distinguished_name": "CN=Administradores,CN=Builtin,DC=borde,DC=corp,DC=local",
+      "direct_member_count": 1,
+      "recursive_member_sids": [
+        "S-1-5-21-4000000004-5000000004-6000000004-1103"
+      ]
+    }
+  ],
+  "acl_entries": [
+    {
+      "target_dn": "DC=borde,DC=corp,DC=local",
+      "target_name": "borde.corp.local",
+      "target_sid": "S-1-5-21-4000000004-5000000004-6000000004",
+      "target_category": "domain_root",
+      "trustee_sid": "S-1-5-21-4000000004-5000000004-6000000004-512",
+      "trustee_name": "Admins. del dominio",
+      "trustee_type": "group",
+      "access_control_type": "Allow",
+      "active_directory_rights": ["GenericAll"],
+      "rights_mask": 983551,
+      "object_type_guid": null,
+      "inheritance_type": "All",
+      "is_inherited": false,
+      "sddl_hash": "1112c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f61112"
+    },
+    {
+      "target_dn": "CN=AdminSDHolder,CN=System,DC=borde,DC=corp,DC=local",
+      "target_name": "AdminSDHolder",
+      "target_sid": null,
+      "target_category": "admin_sd_holder",
+      "trustee_sid": "S-1-5-21-4000000004-5000000004-6000000004-1150",
+      "trustee_name": "svc_denegado",
+      "trustee_type": "user",
+      "access_control_type": "Deny",
+      "active_directory_rights": ["GenericAll"],
+      "rights_mask": 983551,
+      "object_type_guid": null,
+      "inheritance_type": "None",
+      "is_inherited": false,
+      "sddl_hash": "2222c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f62222"
+    },
+    {
+      "target_dn": "CN={31B2F340-016D-11D2-945F-00C04FB984F9},CN=Policies,CN=System,DC=borde,DC=corp,DC=local",
+      "target_name": "Default Domain Policy",
+      "target_sid": null,
+      "target_category": "gpo",
+      "trustee_sid": "S-1-5-21-4000000004-5000000004-6000000004-1151",
+      "trustee_name": "grupo_heredado",
+      "trustee_type": "group",
+      "access_control_type": "Allow",
+      "active_directory_rights": ["GenericWrite"],
+      "rights_mask": 131112,
+      "object_type_guid": null,
+      "inheritance_type": "All",
+      "is_inherited": true,
+      "sddl_hash": "3332c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f63332"
+    }
+  ]
+}
