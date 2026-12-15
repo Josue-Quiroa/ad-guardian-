@@ -1,0 +1,29 @@
+# Rust / Cargo build artifacts (Cargo.lock MUST be tracked and committed)
+/target/
+**/*.rs.bk
+
+# IDE and OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local audit outputs, backups, and generated reports
+backups/
+output/
+remediation_out/
+*.html
+snapshot.json
+audit_result.json
+
+# Temporary and log files
+*.tmp
+*.log

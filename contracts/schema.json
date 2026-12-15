@@ -1,0 +1,787 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ad-guardian.local/schemas/v1.0.0/contract.json",
+  "title": "ad-guardian Immutable Data Contract v1.0.0",
+  "description": "Contrato de datos inmutable (Draft 2020-12) entre core-collector, rules-engine, reporting y tests-fixtures.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Snapshot"
+    },
+    {
+      "$ref": "#/$defs/AuditResult"
+    }
+  ],
+  "$defs": {
+    "UtcDateTime": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "NullableUtcDateTime": {
+      "oneOf": [
+        { "$ref": "#/$defs/UtcDateTime" },
+        { "type": "null" }
+      ]
+    },
+    "Uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "LowerUuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "NullableLowerUuid": {
+      "oneOf": [
+        { "$ref": "#/$defs/LowerUuid" },
+        { "type": "null" }
+      ]
+    },
+    "WindowsSid": {
+      "type": "string",
+      "pattern": "^S-1-\\d+(-\\d+)+$"
+    },
+    "NullableWindowsSid": {
+      "oneOf": [
+        { "$ref": "#/$defs/WindowsSid" },
+        { "type": "null" }
+      ]
+    },
+    "Sha256Hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "NullableSha256Hex": {
+      "oneOf": [
+        { "$ref": "#/$defs/Sha256Hex" },
+        { "type": "null" }
+      ]
+    },
+    "RuleId": {
+      "type": "string",
+      "enum": [
+        "AD-001",
+        "AD-002",
+        "AD-003",
+        "AD-004",
+        "AD-005",
+        "AD-006",
+        "AD-007",
+        "AD-008"
+      ]
+    },
+    "CoverageStatus": {
+      "type": "string",
+      "enum": ["complete", "partial", "failed", "skipped"]
+    },
+    "Severity": {
+      "type": "string",
+      "enum": ["critical", "high", "medium", "low", "info"]
+    },
+    "FindingStatus": {
+      "type": "string",
+      "enum": ["fail", "pass", "indeterminate"]
+    },
+    "RiskLevel": {
+      "type": "string",
+      "enum": ["low", "moderate", "high", "critical"]
+    },
+    "CoverageConfidence": {
+      "type": "string",
+      "enum": ["complete", "partial", "degraded"]
+    },
+    "RemediationTier": {
+      "type": "string",
+      "enum": ["quick_win", "sensitive_change"]
+    },
+    "BreakingChangeRisk": {
+      "type": "string",
+      "enum": ["none", "low", "medium", "high"]
+    },
+    "CollectorWarning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "scope", "target", "message"],
+      "properties": {
+        "code": { "type": "string", "minLength": 1 },
+        "scope": { "type": "string", "minLength": 1 },
+        "target": { "type": ["string", "null"] },
+        "message": { "type": "string", "minLength": 1 }
+      }
+    },
+    "CheckCoverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ldap_users",
+        "ldap_computers",
+        "ldap_groups",
+        "domain_policy",
+        "dc_smb_signing",
+        "dc_ldap_signing",
+        "dc_print_spooler",
+        "acls_critical_objects",
+        "gpo_sysvol"
+      ],
+      "properties": {
+        "ldap_users": { "$ref": "#/$defs/CoverageStatus" },
+        "ldap_computers": { "$ref": "#/$defs/CoverageStatus" },
+        "ldap_groups": { "$ref": "#/$defs/CoverageStatus" },
+        "domain_policy": { "$ref": "#/$defs/CoverageStatus" },
+        "dc_smb_signing": { "$ref": "#/$defs/CoverageStatus" },
+        "dc_ldap_signing": { "$ref": "#/$defs/CoverageStatus" },
+        "dc_print_spooler": { "$ref": "#/$defs/CoverageStatus" },
+        "acls_critical_objects": { "$ref": "#/$defs/CoverageStatus" },
+        "gpo_sysvol": { "$ref": "#/$defs/CoverageStatus" }
+      }
+    },
+    "SnapshotMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "snapshot_id",
+        "collector_version",
+        "collected_at_utc",
+        "collector_host",
+        "collector_user_sid",
+        "collector_user_sam",
+        "collector_is_elevated",
+        "collection_duration_ms",
+        "warnings",
+        "check_coverage"
+      ],
+      "properties": {
+        "snapshot_id": { "$ref": "#/$defs/Uuid" },
+        "collector_version": { "type": "string", "minLength": 1 },
+        "collected_at_utc": { "$ref": "#/$defs/UtcDateTime" },
+        "collector_host": { "type": "string", "minLength": 1 },
+        "collector_user_sid": { "$ref": "#/$defs/NullableWindowsSid" },
+        "collector_user_sam": { "type": ["string", "null"] },
+        "collector_is_elevated": { "type": "boolean" },
+        "collection_duration_ms": { "type": "integer", "minimum": 0 },
+        "warnings": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CollectorWarning" }
+        },
+        "check_coverage": { "$ref": "#/$defs/CheckCoverage" }
+      }
+    },
+    "FineGrainedPasswordPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "distinguished_name",
+        "precedence",
+        "min_pwd_length",
+        "lockout_threshold",
+        "max_pwd_age_days",
+        "applies_to_dns"
+      ],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "distinguished_name": { "type": "string", "minLength": 1 },
+        "precedence": { "type": "integer", "minimum": 0 },
+        "min_pwd_length": { "type": "integer", "minimum": 0 },
+        "lockout_threshold": { "type": "integer", "minimum": 0 },
+        "max_pwd_age_days": { "type": ["integer", "null"], "minimum": 0 },
+        "applies_to_dns": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "PasswordPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min_pwd_length",
+        "pwd_history_length",
+        "max_pwd_age_days",
+        "min_pwd_age_days",
+        "pwd_properties",
+        "lockout_threshold",
+        "lockout_duration_mins",
+        "lockout_observation_window_mins",
+        "fine_grained_policies"
+      ],
+      "properties": {
+        "min_pwd_length": { "type": ["integer", "null"], "minimum": 0 },
+        "pwd_history_length": { "type": ["integer", "null"], "minimum": 0 },
+        "max_pwd_age_days": { "type": ["integer", "null"], "minimum": 0 },
+        "min_pwd_age_days": { "type": ["integer", "null"], "minimum": 0 },
+        "pwd_properties": { "type": ["integer", "null"], "minimum": 0 },
+        "lockout_threshold": { "type": ["integer", "null"], "minimum": 0 },
+        "lockout_duration_mins": { "type": ["integer", "null"], "minimum": 0 },
+        "lockout_observation_window_mins": { "type": ["integer", "null"], "minimum": 0 },
+        "fine_grained_policies": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/FineGrainedPasswordPolicy" }
+        }
+      }
+    },
+    "DomainInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dns_root",
+        "netbios_name",
+        "distinguished_name",
+        "domain_sid",
+        "forest_dns_root",
+        "functional_level",
+        "functional_level_name",
+        "pdc_emulator",
+        "machine_account_quota",
+        "password_policy"
+      ],
+      "properties": {
+        "dns_root": { "type": "string", "minLength": 1 },
+        "netbios_name": { "type": "string", "minLength": 1 },
+        "distinguished_name": { "type": "string", "minLength": 1 },
+        "domain_sid": { "$ref": "#/$defs/WindowsSid" },
+        "forest_dns_root": { "type": "string", "minLength": 1 },
+        "functional_level": { "type": "integer", "minimum": 0 },
+        "functional_level_name": { "type": "string", "minLength": 1 },
+        "pdc_emulator": { "type": ["string", "null"] },
+        "machine_account_quota": { "type": ["integer", "null"], "minimum": 0 },
+        "password_policy": { "$ref": "#/$defs/PasswordPolicy" }
+      }
+    },
+    "SmbSigningProbe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "probe_method", "gpo_require_security_signature", "error"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["required", "not_required", "unknown"]
+        },
+        "probe_method": {
+          "type": "string",
+          "enum": ["smb2_negotiate", "gpo_sysvol", "registry", "combined", "none"]
+        },
+        "gpo_require_security_signature": { "type": ["boolean", "null"] },
+        "error": { "type": ["string", "null"] }
+      }
+    },
+    "LdapSigningProbe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "probe_method", "channel_binding", "gpo_ldap_server_integrity", "error"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["required", "not_required", "unknown"]
+        },
+        "probe_method": {
+          "type": "string",
+          "enum": ["ldap_unsigned_bind", "gpo_sysvol", "registry", "combined", "none"]
+        },
+        "channel_binding": {
+          "type": "string",
+          "enum": ["always", "when_supported", "never", "unknown"]
+        },
+        "gpo_ldap_server_integrity": { "type": ["integer", "null"], "minimum": 0, "maximum": 2 },
+        "error": { "type": ["string", "null"] }
+      }
+    },
+    "PrintSpoolerProbe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "start_mode", "detection_method", "has_shared_printers", "error"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["running", "stopped", "disabled", "unknown"]
+        },
+        "start_mode": {
+          "type": "string",
+          "enum": ["auto", "manual", "disabled", "unknown"]
+        },
+        "detection_method": {
+          "type": "string",
+          "enum": ["spoolss_pipe", "scm", "cim", "gpo_sysvol", "combined", "none"]
+        },
+        "has_shared_printers": { "type": ["boolean", "null"] },
+        "error": { "type": ["string", "null"] }
+      }
+    },
+    "DomainController": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hostname",
+        "sam_account_name",
+        "distinguished_name",
+        "object_sid",
+        "operating_system",
+        "is_rodc",
+        "is_pdc_emulator",
+        "ipv4_address",
+        "smb_signing",
+        "ldap_signing",
+        "print_spooler"
+      ],
+      "properties": {
+        "hostname": { "type": "string", "minLength": 1 },
+        "sam_account_name": { "type": "string", "minLength": 1 },
+        "distinguished_name": { "type": "string", "minLength": 1 },
+        "object_sid": { "$ref": "#/$defs/WindowsSid" },
+        "operating_system": { "type": ["string", "null"] },
+        "is_rodc": { "type": "boolean" },
+        "is_pdc_emulator": { "type": "boolean" },
+        "ipv4_address": { "type": ["string", "null"] },
+        "smb_signing": { "$ref": "#/$defs/SmbSigningProbe" },
+        "ldap_signing": { "$ref": "#/$defs/LdapSigningProbe" },
+        "print_spooler": { "$ref": "#/$defs/PrintSpoolerProbe" }
+      }
+    },
+    "AdUser": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sam_account_name",
+        "distinguished_name",
+        "object_sid",
+        "user_principal_name",
+        "display_name",
+        "enabled",
+        "user_account_control",
+        "account_type",
+        "admin_count",
+        "is_privileged",
+        "privileged_groups",
+        "service_principal_names",
+        "supported_encryption_types",
+        "pwd_last_set_utc",
+        "last_logon_utc",
+        "last_logon_source",
+        "when_created_utc",
+        "password_never_expires",
+        "dont_req_preauth",
+        "trusted_for_delegation"
+      ],
+      "properties": {
+        "sam_account_name": { "type": "string", "minLength": 1 },
+        "distinguished_name": { "type": "string", "minLength": 1 },
+        "object_sid": { "$ref": "#/$defs/WindowsSid" },
+        "user_principal_name": { "type": ["string", "null"] },
+        "display_name": { "type": ["string", "null"] },
+        "enabled": { "type": "boolean" },
+        "user_account_control": { "type": "integer", "minimum": 0 },
+        "account_type": {
+          "type": "string",
+          "enum": ["user", "gmsa", "smsa", "krbtgt", "builtin_admin", "trust"]
+        },
+        "admin_count": { "type": ["integer", "null"], "minimum": 0 },
+        "is_privileged": { "type": "boolean" },
+        "privileged_groups": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "service_principal_names": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "supported_encryption_types": { "type": ["integer", "null"], "minimum": 0 },
+        "pwd_last_set_utc": { "$ref": "#/$defs/NullableUtcDateTime" },
+        "last_logon_utc": { "$ref": "#/$defs/NullableUtcDateTime" },
+        "last_logon_source": {
+          "type": "string",
+          "enum": ["lastLogon_dc_max", "lastLogonTimestamp", "never"]
+        },
+        "when_created_utc": { "$ref": "#/$defs/NullableUtcDateTime" },
+        "password_never_expires": { "type": "boolean" },
+        "dont_req_preauth": { "type": "boolean" },
+        "trusted_for_delegation": { "type": "boolean" }
+      }
+    },
+    "AdComputer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sam_account_name",
+        "dns_host_name",
+        "distinguished_name",
+        "object_sid",
+        "operating_system",
+        "enabled",
+        "user_account_control",
+        "primary_group_id",
+        "is_domain_controller",
+        "trusted_for_delegation",
+        "last_logon_utc"
+      ],
+      "properties": {
+        "sam_account_name": { "type": "string", "minLength": 1 },
+        "dns_host_name": { "type": ["string", "null"] },
+        "distinguished_name": { "type": "string", "minLength": 1 },
+        "object_sid": { "$ref": "#/$defs/WindowsSid" },
+        "operating_system": { "type": ["string", "null"] },
+        "enabled": { "type": "boolean" },
+        "user_account_control": { "type": "integer", "minimum": 0 },
+        "primary_group_id": { "type": ["integer", "null"], "minimum": 0 },
+        "is_domain_controller": { "type": "boolean" },
+        "trusted_for_delegation": { "type": "boolean" },
+        "last_logon_utc": { "$ref": "#/$defs/NullableUtcDateTime" }
+      }
+    },
+    "PrivilegedGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "sid",
+        "distinguished_name",
+        "direct_member_count",
+        "recursive_member_sids"
+      ],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "sid": { "$ref": "#/$defs/WindowsSid" },
+        "distinguished_name": { "type": "string", "minLength": 1 },
+        "direct_member_count": { "type": "integer", "minimum": 0 },
+        "recursive_member_sids": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/WindowsSid" }
+        }
+      }
+    },
+    "AclEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_dn",
+        "target_name",
+        "target_sid",
+        "target_category",
+        "trustee_sid",
+        "trustee_name",
+        "trustee_type",
+        "access_control_type",
+        "active_directory_rights",
+        "rights_mask",
+        "object_type_guid",
+        "inheritance_type",
+        "is_inherited",
+        "sddl_hash"
+      ],
+      "properties": {
+        "target_dn": { "type": "string", "minLength": 1 },
+        "target_name": { "type": "string", "minLength": 1 },
+        "target_sid": { "$ref": "#/$defs/NullableWindowsSid" },
+        "target_category": {
+          "type": "string",
+          "enum": [
+            "domain_root",
+            "admin_sd_holder",
+            "privileged_group",
+            "privileged_user",
+            "dc_ou",
+            "gpo"
+          ]
+        },
+        "trustee_sid": { "$ref": "#/$defs/WindowsSid" },
+        "trustee_name": { "type": ["string", "null"] },
+        "trustee_type": {
+          "type": "string",
+          "enum": ["user", "group", "computer", "well_known", "unknown"]
+        },
+        "access_control_type": {
+          "type": "string",
+          "enum": ["Allow", "Deny"]
+        },
+        "active_directory_rights": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "rights_mask": { "type": "integer", "minimum": 0 },
+        "object_type_guid": { "$ref": "#/$defs/NullableLowerUuid" },
+        "inheritance_type": { "type": "string", "minLength": 1 },
+        "is_inherited": { "type": "boolean" },
+        "sddl_hash": { "$ref": "#/$defs/NullableSha256Hex" }
+      }
+    },
+    "Snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_type",
+        "schema_version",
+        "metadata",
+        "domain",
+        "domain_controllers",
+        "users",
+        "computers",
+        "privileged_groups",
+        "acl_entries"
+      ],
+      "properties": {
+        "schema_type": { "const": "snapshot" },
+        "schema_version": { "const": "1.0.0" },
+        "metadata": { "$ref": "#/$defs/SnapshotMetadata" },
+        "domain": { "$ref": "#/$defs/DomainInfo" },
+        "domain_controllers": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/DomainController" }
+        },
+        "users": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/AdUser" }
+        },
+        "computers": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/AdComputer" }
+        },
+        "privileged_groups": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/PrivilegedGroup" }
+        },
+        "acl_entries": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/AclEntry" }
+        }
+      }
+    },
+    "AuditMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "audit_id",
+        "engine_version",
+        "analyzed_at_utc",
+        "snapshot_id",
+        "snapshot_collected_at_utc",
+        "domain_dns_root",
+        "domain_netbios_name",
+        "domain_sid",
+        "functional_level_name",
+        "language"
+      ],
+      "properties": {
+        "audit_id": { "$ref": "#/$defs/Uuid" },
+        "engine_version": { "type": "string", "minLength": 1 },
+        "analyzed_at_utc": { "$ref": "#/$defs/UtcDateTime" },
+        "snapshot_id": { "$ref": "#/$defs/Uuid" },
+        "snapshot_collected_at_utc": { "$ref": "#/$defs/UtcDateTime" },
+        "domain_dns_root": { "type": "string", "minLength": 1 },
+        "domain_netbios_name": { "type": "string", "minLength": 1 },
+        "domain_sid": { "$ref": "#/$defs/WindowsSid" },
+        "functional_level_name": { "type": "string", "minLength": 1 },
+        "language": { "type": "string", "enum": ["es", "en"] }
+      }
+    },
+    "ScoreBreakdown": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw_exposure",
+        "normalized_score",
+        "floor_applied",
+        "critical_count",
+        "high_count",
+        "medium_count",
+        "low_count",
+        "info_count",
+        "rules_passed",
+        "rules_failed",
+        "rules_indeterminate"
+      ],
+      "properties": {
+        "raw_exposure": { "type": "number", "minimum": 0 },
+        "normalized_score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "floor_applied": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "critical_count": { "type": "integer", "minimum": 0 },
+        "high_count": { "type": "integer", "minimum": 0 },
+        "medium_count": { "type": "integer", "minimum": 0 },
+        "low_count": { "type": "integer", "minimum": 0 },
+        "info_count": { "type": "integer", "minimum": 0 },
+        "rules_passed": { "type": "integer", "minimum": 0 },
+        "rules_failed": { "type": "integer", "minimum": 0 },
+        "rules_indeterminate": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "AuditSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "risk_score",
+        "risk_level",
+        "coverage_confidence",
+        "score_breakdown",
+        "quick_wins_count",
+        "sensitive_changes_count",
+        "collector_warnings",
+        "executive_highlights"
+      ],
+      "properties": {
+        "risk_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "risk_level": { "$ref": "#/$defs/RiskLevel" },
+        "coverage_confidence": { "$ref": "#/$defs/CoverageConfidence" },
+        "score_breakdown": { "$ref": "#/$defs/ScoreBreakdown" },
+        "quick_wins_count": { "type": "integer", "minimum": 0 },
+        "sensitive_changes_count": { "type": "integer", "minimum": 0 },
+        "collector_warnings": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CollectorWarning" }
+        },
+        "executive_highlights": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "AffectedObject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "display_name",
+        "distinguished_name",
+        "object_type",
+        "risk_tag",
+        "evidence"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "display_name": { "type": "string", "minLength": 1 },
+        "distinguished_name": { "type": ["string", "null"] },
+        "object_type": { "type": "string", "minLength": 1 },
+        "risk_tag": { "type": ["string", "null"] },
+        "evidence": { "type": "object" }
+      }
+    },
+    "RemediationPlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tier",
+        "breaking_change_risk",
+        "breaking_change_explanation",
+        "prerequisites",
+        "manual_steps",
+        "script_file",
+        "rollback_file",
+        "script_sha256",
+        "rollback_sha256",
+        "preview_command",
+        "verification_steps"
+      ],
+      "properties": {
+        "tier": { "$ref": "#/$defs/RemediationTier" },
+        "breaking_change_risk": { "$ref": "#/$defs/BreakingChangeRisk" },
+        "breaking_change_explanation": { "type": "string", "minLength": 1 },
+        "prerequisites": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "manual_steps": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "script_file": { "type": ["string", "null"] },
+        "rollback_file": { "type": ["string", "null"] },
+        "script_sha256": { "$ref": "#/$defs/NullableSha256Hex" },
+        "rollback_sha256": { "$ref": "#/$defs/NullableSha256Hex" },
+        "preview_command": { "type": ["string", "null"] },
+        "verification_steps": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "Finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule_id",
+        "title",
+        "status",
+        "severity",
+        "category",
+        "mitre_attack",
+        "affected_count",
+        "risk_contribution",
+        "executive_summary",
+        "technical_details",
+        "affected_objects",
+        "remediation"
+      ],
+      "properties": {
+        "rule_id": { "$ref": "#/$defs/RuleId" },
+        "title": { "type": "string", "minLength": 1 },
+        "status": { "$ref": "#/$defs/FindingStatus" },
+        "severity": { "$ref": "#/$defs/Severity" },
+        "category": { "type": "string", "minLength": 1 },
+        "mitre_attack": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "affected_count": { "type": "integer", "minimum": 0 },
+        "risk_contribution": { "type": "number", "minimum": 0 },
+        "executive_summary": { "type": "string", "minLength": 1 },
+        "technical_details": { "type": "string", "minLength": 1 },
+        "affected_objects": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/AffectedObject" }
+        },
+        "remediation": {
+          "oneOf": [
+            { "$ref": "#/$defs/RemediationPlan" },
+            { "type": "null" }
+          ]
+        }
+      }
+    },
+    "GeneratedScriptEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule_id", "filename", "kind", "sha256"],
+      "properties": {
+        "rule_id": { "$ref": "#/$defs/RuleId" },
+        "filename": { "type": "string", "minLength": 1 },
+        "kind": { "type": "string", "enum": ["remediate", "rollback"] },
+        "sha256": { "$ref": "#/$defs/Sha256Hex" }
+      }
+    },
+    "RemediationManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["manifest_file", "manifest_sha256", "generated_scripts"],
+      "properties": {
+        "manifest_file": { "type": ["string", "null"] },
+        "manifest_sha256": { "$ref": "#/$defs/NullableSha256Hex" },
+        "generated_scripts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/GeneratedScriptEntry" }
+        }
+      }
+    },
+    "AuditResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_type",
+        "schema_version",
+        "metadata",
+        "summary",
+        "findings",
+        "remediation_manifest"
+      ],
+      "properties": {
+        "schema_type": { "const": "audit_result" },
+        "schema_version": { "const": "1.0.0" },
+        "metadata": { "$ref": "#/$defs/AuditMetadata" },
+        "summary": { "$ref": "#/$defs/AuditSummary" },
+        "findings": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": { "$ref": "#/$defs/Finding" }
+        },
+        "remediation_manifest": { "$ref": "#/$defs/RemediationManifest" }
+      }
+    }
+  }
+}
